@@ -54,11 +54,9 @@ jobs:
           KEY_PASS: ${{ secrets.KEY_PASSWORD }}
         run: |
           set -e
-          # Gunakan GitHub Secrets jika ada, atau jana kata laluan rawak selamat secara automatik
           FINAL_STORE_PASS="${KEYSTORE_PASS:-$(openssl rand -hex 16)}"
           FINAL_KEY_PASS="${KEY_PASS:-$FINAL_STORE_PASS}"
 
-          # Sembunyikan nilai kata laluan daripada paparan log GitHub Actions
           echo "::add-mask::$FINAL_STORE_PASS"
           echo "::add-mask::$FINAL_KEY_PASS"
 
@@ -118,8 +116,8 @@ jobs:
                   applicationId "org.symhusky.app"
                   minSdk 21
                   targetSdk 34
-                  versionCode 1
-                  versionName "1.0.0"
+                  versionCode 2
+                  versionName "1.0.1"
               }
 
               signingConfigs {
@@ -145,7 +143,6 @@ jobs:
           }
           EOF
 
-          # Sediakan warna, strings dan tema Splash Screen
           cat << 'EOF' > app/src/main/res/values/colors.xml
           <resources>
               <color name="splash_bg">#001F3F</color>
@@ -180,33 +177,26 @@ jobs:
           </layer-list>
           EOF
 
-          # 1. Cari fail pwa-192x192.png untuk ikon aplikasi
           ICON_SRC=$(find "$GITHUB_WORKSPACE" -maxdepth 4 -name "pwa-192x192.png" -print -quit)
           if [ -n "$ICON_SRC" ] && [ -f "$ICON_SRC" ]; then
-            echo "Menggunakan ikon repositori: $ICON_SRC"
             for folder in mipmap-mdpi mipmap-hdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi; do
               mkdir -p "app/src/main/res/$folder"
               cp "$ICON_SRC" "app/src/main/res/$folder/ic_launcher.png"
               cp "$ICON_SRC" "app/src/main/res/$folder/ic_launcher_round.png"
             done
           else
-            echo "Amaran: pwa-192x192.png tidak ditemui, menjana ikon lalai..."
             node -e '
               const fs = require("fs");
               const path = require("path");
               const zlib = require("zlib");
-
               function crc32(buf) {
                 let c = 0xffffffff;
                 for (let i = 0; i < buf.length; i++) {
                   c ^= buf[i];
-                  for (let k = 0; k < 8; k++) {
-                    c = (c >>> 1) ^ (c & 1 ? 0xedb88320 : 0);
-                  }
+                  for (let k = 0; k < 8; k++) c = (c >>> 1) ^ (c & 1 ? 0xedb88320 : 0);
                 }
                 return (c ^ 0xffffffff) >>> 0;
               }
-
               function chunk(type, data) {
                 const len = Buffer.alloc(4);
                 len.writeUInt32BE(data.length, 0);
@@ -215,7 +205,6 @@ jobs:
                 crcBuf.writeUInt32BE(crc32(Buffer.concat([typeBuf, data])), 0);
                 return Buffer.concat([len, typeBuf, data, crcBuf]);
               }
-
               function makeAppPng(size) {
                 const raw = Buffer.alloc(size * (1 + size * 4));
                 for (let y = 0; y < size; y++) {
@@ -223,36 +212,18 @@ jobs:
                   raw[rowStart] = 0;
                   for (let x = 0; x < size; x++) {
                     const px = rowStart + 1 + x * 4;
-                    raw[px] = 0;
-                    raw[px + 1] = 31;
-                    raw[px + 2] = 63;
-                    raw[px + 3] = 255;
+                    raw[px] = 0; raw[px + 1] = 31; raw[px + 2] = 63; raw[px + 3] = 255;
                   }
                 }
                 const ihdr = Buffer.alloc(13);
-                ihdr.writeUInt32BE(size, 0);
-                ihdr.writeUInt32BE(size, 4);
-                ihdr[8] = 8;
-                ihdr[9] = 6;
-                ihdr[10] = 0;
-                ihdr[11] = 0;
-                ihdr[12] = 0;
+                ihdr.writeUInt32BE(size, 0); ihdr.writeUInt32BE(size, 4);
+                ihdr[8] = 8; ihdr[9] = 6; ihdr[10] = 0; ihdr[11] = 0; ihdr[12] = 0;
                 return Buffer.concat([
                   Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]),
-                  chunk("IHDR", ihdr),
-                  chunk("IDAT", zlib.deflateSync(raw)),
-                  chunk("IEND", Buffer.alloc(0))
+                  chunk("IHDR", ihdr), chunk("IDAT", zlib.deflateSync(raw)), chunk("IEND", Buffer.alloc(0))
                 ]);
               }
-
-              const sizes = {
-                "mipmap-mdpi": 48,
-                "mipmap-hdpi": 72,
-                "mipmap-xhdpi": 96,
-                "mipmap-xxhdpi": 144,
-                "mipmap-xxxhdpi": 192
-              };
-
+              const sizes = {"mipmap-mdpi": 48, "mipmap-hdpi": 72, "mipmap-xhdpi": 96, "mipmap-xxhdpi": 144, "mipmap-xxxhdpi": 192};
               for (const [folder, sz] of Object.entries(sizes)) {
                 const dir = path.join("app/src/main/res", folder);
                 fs.mkdirSync(dir, { recursive: true });
@@ -263,13 +234,10 @@ jobs:
             '
           fi
 
-          # 2. Cari fail pwa-512x512.png untuk Splash Screen
           SPLASH_SRC=$(find "$GITHUB_WORKSPACE" -maxdepth 4 -name "pwa-512x512.png" -print -quit)
           if [ -n "$SPLASH_SRC" ] && [ -f "$SPLASH_SRC" ]; then
-            echo "Menggunakan logo splash screen repositori: $SPLASH_SRC"
             cp "$SPLASH_SRC" "app/src/main/res/drawable/splash_logo.png"
           else
-            echo "Amaran: pwa-512x512.png tidak ditemui, menggunakan ikon lalai untuk splash screen..."
             cp "app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" "app/src/main/res/drawable/splash_logo.png"
           fi
 
@@ -277,6 +245,10 @@ jobs:
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
               <uses-permission android:name="android.permission.INTERNET" />
               <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+              <!-- Kebenaran Lokasi (GPS) -->
+              <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+              <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 
               <!-- Kebenaran Storan -->
               <uses-permission
@@ -293,16 +265,13 @@ jobs:
               <uses-permission
                   android:name="android.permission.BLUETOOTH_ADMIN"
                   android:maxSdkVersion="30" />
-              <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
-              <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 
               <!-- Kebenaran Bluetooth untuk Android 12+ (API 31+) -->
-              <uses-permission
-                  android:name="android.permission.BLUETOOTH_SCAN"
-                  android:usesPermissionFlags="neverForLocation" />
+              <uses-permission android:name="android.permission.BLUETOOTH_SCAN" />
               <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
               <uses-permission android:name="android.permission.BLUETOOTH_ADVERTISE" />
 
+              <uses-feature android:name="android.hardware.location.gps" android:required="false" />
               <uses-feature android:name="android.hardware.bluetooth" android:required="false" />
               <uses-feature android:name="android.hardware.bluetooth_le" android:required="false" />
 
@@ -394,6 +363,7 @@ jobs:
                   settings.setDomStorageEnabled(true);
                   settings.setDatabaseEnabled(true);
                   settings.setGeolocationEnabled(true);
+                  settings.setGeolocationDatabasePath(getFilesDir().getPath());
                   settings.setAllowFileAccess(true);
                   settings.setAllowContentAccess(true);
                   settings.setLoadWithOverviewMode(true);
@@ -505,6 +475,15 @@ jobs:
 
                   List<String> permissionsNeeded = new ArrayList<>();
 
+                  // Sentiasa minta kebenaran Lokasi (GPS) pada semua versi Android 6+
+                  if (checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+                      permissionsNeeded.add(Manifest.permission.ACCESS_FINE_LOCATION);
+                  }
+                  if (checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+                      permissionsNeeded.add(Manifest.permission.ACCESS_COARSE_LOCATION);
+                  }
+
+                  // Storan untuk Android 9 ke bawah
                   if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.P) {
                       if (checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
                           permissionsNeeded.add(Manifest.permission.READ_EXTERNAL_STORAGE);
@@ -512,6 +491,7 @@ jobs:
                       }
                   }
 
+                  // Bluetooth untuk Android 12+
                   if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                       if (checkSelfPermission(Manifest.permission.BLUETOOTH_SCAN) != PackageManager.PERMISSION_GRANTED) {
                           permissionsNeeded.add(Manifest.permission.BLUETOOTH_SCAN);
@@ -521,10 +501,6 @@ jobs:
                       }
                       if (checkSelfPermission(Manifest.permission.BLUETOOTH_ADVERTISE) != PackageManager.PERMISSION_GRANTED) {
                           permissionsNeeded.add(Manifest.permission.BLUETOOTH_ADVERTISE);
-                      }
-                  } else {
-                      if (checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-                          permissionsNeeded.add(Manifest.permission.ACCESS_FINE_LOCATION);
                       }
                   }
 
