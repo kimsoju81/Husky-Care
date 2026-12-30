@@ -86,6 +86,12 @@ jobs:
           printf "sdk.dir=%s\n" "$ANDROID_HOME" > local.properties
           printf "rootProject.name = 'SymHuskyCareTWA'\ninclude ':app'\n" > settings.gradle
 
+          # Aktifkan AndroidX untuk menyokong androidx.browser (Chrome Custom Tabs)
+          cat << 'EOF' > gradle.properties
+          android.useAndroidX=true
+          android.enableJetifier=true
+          EOF
+
           cat << 'EOF' > build.gradle
           buildscript {
               repositories {
@@ -118,8 +124,8 @@ jobs:
                   applicationId "org.symhusky.app"
                   minSdk 21
                   targetSdk 34
-                  versionCode 3
-                  versionName "1.0.2"
+                  versionCode 4
+                  versionName "1.0.3"
               }
 
               signingConfigs {
