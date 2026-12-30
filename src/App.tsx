@@ -7,6 +7,7 @@ import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { CheckCircle2, ExternalLink } from 'lucide-react';
 import { PWAInstallButton } from './components/PWAInstallButton';
 import { OfflineIndicator } from './components/OfflineIndicator';
+import { SplashScreen } from './components/SplashScreen';
 import { BRAND_LOGO_URL } from './components/RecordPrintPreviewModal';
 import { registerBackgroundSync } from './utils/pwa';
 import {
@@ -76,6 +77,8 @@ function createDefaultRows(monthYear: string): MaintenanceRecordRow[] {
 }
 
 export default function App() {
+  const [showSplash, setShowSplash] = useState(true);
+
   // Tiada modul aktif pada permulaan: muka hadapan hanya memaparkan logo & 8 butang modul utama.
   // Apabila butang ditekan, aplikasi membawa terus ke modul penuh dengan butang Home.
   const [activeTab, setActiveTab] = useState<TabId | null>(null);
@@ -1167,6 +1170,8 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[radial-gradient(ellipse_at_top_left,_#F3E8FF_0%,_#FAF7FF_52%,_#ECFEFF_100%)] text-[#1E1B3A] font-sans">
+      {showSplash && <SplashScreen onFinish={() => setShowSplash(false)} />}
+
       {/* Penunjuk Mod Luar Talian (PWA Offline Indicator) */}
       <OfflineIndicator />
 

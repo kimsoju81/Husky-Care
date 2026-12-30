@@ -4,7 +4,7 @@ import { MaintenanceRecordRow, OwnerProfile } from '../data/huskyData';
 import { exportRecordSheetToDocx, exportRecordSheetToDoc } from '../utils/recordExport';
 
 export const BRAND_LOGO_URL =
-  '/assets/aistudio/Screenshot_2026-11-09-15-06-04-680_com.android.chrome-edit_79cd0641.jpg';
+  '/assets/aistudio/IMG_20261119_192118_e48b52d5.png';
 
 interface RecordPrintSheetProps {
   ownerProfile: OwnerProfile;

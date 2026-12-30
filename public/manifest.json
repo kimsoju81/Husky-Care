@@ -28,7 +28,7 @@
   },
   "orientation": "any",
   "theme_color": "#FAF7FF",
-  "background_color": "#FAF7FF",
+  "background_color": "#0B0F1C",
   "categories": [
     "auto",
     "utilities",
@@ -54,12 +54,6 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
-    },
-    {
-      "src": "/icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
     }
   ],
   "screenshots": [

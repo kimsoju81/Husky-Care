@@ -1,7 +1,7 @@
 /* eslint-disable no-restricted-globals */
 // SYM Husky Care App — Service Worker (Offline Cache, Background Sync, Periodic Sync, Push & Widgets)
 
-const CACHE_VERSION = 'sym-husky-pwa-v1';
+const CACHE_VERSION = 'sym-husky-pwa-v2';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 
@@ -9,11 +9,13 @@ const PRECACHE_URLS = [
   '/',
   '/index.html',
   '/manifest.json',
-  '/icon.svg',
+  '/favicon.ico',
   '/pwa-192x192.png',
   '/pwa-512x512.png',
   '/pwa-maskable-512x512.png',
   '/apple-touch-icon.png',
+  '/splash-screen.png',
+  '/assets/aistudio/IMG_20261119_192118_e48b52d5.png',
   '/screenshots/widget-preview.png',
   '/widgets/husky-widget-template.json',
   '/widgets/husky-widget-data.json',
