@@ -1,0 +1,81 @@
+{
+  "type": "AdaptiveCard",
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "ColumnSet",
+      "columns": [
+        {
+          "type": "Column",
+          "width": "auto",
+          "items": [
+            {
+              "type": "Image",
+              "url": "/pwa-192x192.png",
+              "size": "Small",
+              "style": "Person",
+              "altText": "SYM Husky Logo"
+            }
+          ]
+        },
+        {
+          "type": "Column",
+          "width": "stretch",
+          "verticalContentAlignment": "Center",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "${title}",
+              "weight": "Bolder",
+              "size": "Medium",
+              "wrap": true
+            },
+            {
+              "type": "TextBlock",
+              "text": "${subtitle}",
+              "spacing": "None",
+              "isSubtle": true,
+              "size": "Small",
+              "wrap": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "FactSet",
+      "separator": true,
+      "facts": [
+        {
+          "title": "Model:",
+          "value": "${model}"
+        },
+        {
+          "title": "Servis Minyak Enjin:",
+          "value": "${oilInterval}"
+        },
+        {
+          "title": "Spesifikasi Bateri:",
+          "value": "${batterySpec}"
+        },
+        {
+          "title": "Status Diagnostik:",
+          "value": "${obdStatus}"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.OpenUrl",
+      "title": "Buka Jadual Selenggara",
+      "url": "/?tab=jadual"
+    },
+    {
+      "type": "Action.OpenUrl",
+      "title": "Semak Kod OBD-II",
+      "url": "/?tab=obd"
+    }
+  ]
+}

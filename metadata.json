@@ -1,0 +1,10 @@
+{
+  "name": "Husky Care App",
+  "description": "A comprehensive maintenance guide and diagnostic management tool for SYM Husky motorcycle owners.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

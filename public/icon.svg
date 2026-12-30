@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#020617" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <linearGradient id="ring" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06b6d4" />
+      <stop offset="50%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#f43f5e" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)" />
+  <circle cx="256" cy="256" r="196" fill="none" stroke="url(#ring)" stroke-width="18" />
+  <circle cx="256" cy="256" r="168" fill="#020617" stroke="#1e293b" stroke-width="4" />
+  <text x="256" y="236" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="76" fill="#22d3ee" letter-spacing="4">SYM</text>
+  <text x="256" y="302" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="48" fill="#f8fafc" letter-spacing="5">HUSKY</text>
+  <text x="256" y="348" text-anchor="middle" font-family="monospace" font-weight="700" font-size="24" fill="#fb7185" letter-spacing="3">ADV 150 MY</text>
+</svg>

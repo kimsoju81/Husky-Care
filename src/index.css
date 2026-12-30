@@ -1,0 +1,99 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Outfit", "Plus Jakarta Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #FAF7FF;
+    color: #1E1B3A;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Besarkan font +2px di setiap seksyen aktif (.tab-content & bar seksyen aktif) */
+.tab-content,
+.active-section-bar {
+  font-size: 16px;
+}
+
+.tab-content .text-\[10px\],
+.active-section-bar .text-\[10px\] {
+  font-size: 12px !important;
+  line-height: 1.45 !important;
+}
+
+.tab-content .text-\[11px\],
+.active-section-bar .text-\[11px\] {
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+}
+
+.tab-content .text-xs,
+.active-section-bar .text-xs {
+  font-size: 14px !important;
+  line-height: 1.55 !important;
+}
+
+.tab-content .text-sm,
+.active-section-bar .text-sm {
+  font-size: 16px !important;
+  line-height: 1.55 !important;
+}
+
+.tab-content .text-base,
+.active-section-bar .text-base {
+  font-size: 18px !important;
+  line-height: 1.55 !important;
+}
+
+.tab-content .text-lg,
+.active-section-bar .text-lg {
+  font-size: 20px !important;
+  line-height: 1.5 !important;
+}
+
+.tab-content .text-xl,
+.active-section-bar .text-xl {
+  font-size: 22px !important;
+  line-height: 1.4 !important;
+}
+
+.tab-content .text-2xl,
+.active-section-bar .text-2xl {
+  font-size: 26px !important;
+  line-height: 1.35 !important;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 12mm;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  #record-sheet-print-only {
+    display: block !important;
+    width: 100% !important;
+  }
+}
